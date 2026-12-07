@@ -1,0 +1,92 @@
+import { Given,When,Then } from "@cucumber/cucumber";
+import { expect } from "@playwright/test";
+import { loginPage } from "../../pages/loginPage";
+import { configManager } from "../../config/configManager";
+import { employeePage } from "../../pages/employee/employee";
+import { TestDataGenerator } from "../../utils/testData";
+
+
+let loginInstance:loginPage;
+let employeeInstance:employeePage;
+
+const employeeData =TestDataGenerator.generateEmployeeDetails();
+
+let employeeFirstName:string;
+let employeeLastName:string;
+let employeeId:string;
+
+
+Given ("user logged in to orangeHrm page",async function (){
+
+    await this.page.goto(configManager.baseUrl,{waitUntil:"load",timeout:60000});
+        loginInstance =new loginPage(this.page);
+    await loginInstance.enterUserName(configManager.userName);
+    await loginInstance.enterPassword(configManager.password);
+    await loginInstance.clickLogin();
+    await expect(this.page).toHaveURL(/dashboard/);
+});
+When  ("user click the PIM",async function () {
+
+    
+    employeeInstance=new employeePage(this.page);
+
+    await employeeInstance.clickPIM();
+    
+});
+When ("user click the employee Add button",async function () {
+
+    await employeeInstance.clickAddEmployer();
+    
+});
+When ("user enter the employee details",async function () {
+
+    const dataEmp= await employeeData;
+
+    employeeFirstName=`${dataEmp.firstName()},${'w'}`;
+    employeeLastName=`${dataEmp.firstName()},${'w'}`;
+
+
+    await employeeInstance.enterEmployeeFirstName(employeeFirstName);
+    await employeeInstance.enterEmployeeLastName(employeeLastName);
+    await employeeInstance.imageUploadInput("/image/batman_shadow.jpg");
+    
+});
+When  ("user enable the login credentails",async function () {
+
+    await employeeInstance.enableLogin();
+    //await this.page.pause();
+});
+When ("user enter the login details",async function () {
+
+    await employeeInstance.usernameInp((await employeeData).username());
+    await employeeInstance.passwordInp((await employeeData).Password);
+    await employeeInstance.confirmPasswordInp((await employeeData).Password);
+    
+});
+When ("User Save the enmployee",async function () {
+    await employeeInstance.clickSaveButton();
+    console.log("Save button is clicked");
+    
+});
+Then ("employee added successfully",async function () {
+    const toastMsg= await employeeInstance.getToastMessage();
+     expect(toastMsg).toContain("Successfully Saved");
+    await employeeInstance.waitForFirstNameField();
+    employeeId= await employeeInstance.getEmployeeId();
+    const actualFirstName=await employeeInstance.getDisplayedFirstName();
+    const actualLastName=await employeeInstance.getDisplayedLastName();
+    const actualEmployeeId=await employeeInstance.getDisplayedEmployeeId();
+
+    console.log("actual First Name is",actualFirstName);
+    console.log("actual Last Name is",actualLastName);
+    console.log("actual Employee Id is",actualEmployeeId);
+    console.log("Expected First Name is",employeeFirstName);
+    console.log("Expected Last Name is",employeeLastName);
+    console.log("Expected Employee Id is",employeeId);
+
+     expect(actualFirstName).toBe(employeeFirstName);
+     expect(actualLastName).toBe(employeeLastName);
+     expect(actualEmployeeId).toBe(employeeId);
+
+
+});
