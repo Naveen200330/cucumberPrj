@@ -103,7 +103,7 @@ async getDisplayedEmployeeId():Promise<string>{
 }
 
 async waitForFirstNameField():Promise<void>{
-    this.employeeFirstName.waitFor({state:"visible});
+    this.employeeFirstName.waitFor({state:"visible"});
 }
 
 }
