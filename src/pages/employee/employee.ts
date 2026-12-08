@@ -17,6 +17,16 @@ export class employeePage extends basclass{
  private readonly toastMessage:Locator;
  private readonly EmployeeIdTextBox:Locator;
  private readonly personalDetailEmployeeId:Locator;
+ private readonly driverLicenseNo:Locator;
+ private readonly licenseExpiryDate:Locator;
+ private readonly nationalityDropdown:Locator;
+ private readonly maritalStatusDropdown:Locator;
+ private readonly dateOfBirth:Locator;
+ private readonly genderButton:Locator;
+ private readonly bloodGroup:Locator;
+ private readonly employeeSaveButton:Locator;
+ private readonly employeeCustomFieldSaveBiutton:Locator;
+
 
 
     constructor(page:Page){
@@ -34,6 +44,16 @@ export class employeePage extends basclass{
         this.toastMessage=this.page.locator(".oxd-toast--success");
         this.EmployeeIdTextBox=this.page.locator("//input[@class='oxd-input oxd-input--active']").nth(1);
         this.personalDetailEmployeeId=this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
+        this.driverLicenseNo=this.page.locator("oxd-input oxd-input--active").nth(6);
+        this.licenseExpiryDate=this.page.getByRole("textbox",{name:'yyyy-dd-mm'}).first();
+        this.nationalityDropdown=this.page.locator("oxd-select-text-input").nth(0);
+        this.maritalStatusDropdown=this.page.locator("oxd-select-text-input").nth(1);
+        this.dateOfBirth=this.page.getByRole("textbox",{name:'yyyy-dd-mm'}).nth(1);
+        this.genderButton=this.page.locator(`[type="radio"][value=${'value'}]`);
+        this.bloodGroup=this.page.locator("oxd-select-text-input").nth(2);
+        this.employeeSaveButton=this.page.locator("[type='submit']").nth(0);
+        this.employeeCustomFieldSaveBiutton=this.page.locator("[type='submit']").nth(0);
+        
     }
 async clickPIM():Promise<void>{
  await this.click(this.pimPage);

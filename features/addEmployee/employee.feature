@@ -10,3 +10,4 @@ And  user enable the login credentails
 And user enter the login details
 And User Save the enmployee 
 Then employee added successfully
+And user enter employee personal details
