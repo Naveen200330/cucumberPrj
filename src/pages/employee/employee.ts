@@ -22,10 +22,9 @@ export class employeePage extends basclass{
  private readonly nationalityDropdown:Locator;
  private readonly maritalStatusDropdown:Locator;
  private readonly dateOfBirth:Locator;
- private readonly genderButton:Locator;
  private readonly bloodGroup:Locator;
  private readonly employeeSaveButton:Locator;
- private readonly employeeCustomFieldSaveBiutton:Locator;
+ private readonly employeeCustomFieldSaveButton:Locator;
 
 
 
@@ -44,15 +43,15 @@ export class employeePage extends basclass{
         this.toastMessage=this.page.locator(".oxd-toast--success");
         this.EmployeeIdTextBox=this.page.locator("//input[@class='oxd-input oxd-input--active']").nth(1);
         this.personalDetailEmployeeId=this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
-        this.driverLicenseNo=this.page.locator("oxd-input oxd-input--active").nth(6);
+        this.driverLicenseNo=this.page.locator('//label[text()="Driver\'s License Number"]//ancestor::div[contains(@class,"oxd-input-group")]//input');
+        //this.driverLicenseNo = this.page.locator(".oxd-input-group").filter({ hasText: "Driver's License Number" }).locator("input");
         this.licenseExpiryDate=this.page.getByRole("textbox",{name:'yyyy-dd-mm'}).first();
-        this.nationalityDropdown=this.page.locator("oxd-select-text-input").nth(0);
-        this.maritalStatusDropdown=this.page.locator("oxd-select-text-input").nth(1);
+        this.nationalityDropdown=this.page.locator("//div[@class='oxd-select-text-input']").nth(0);
+        this.maritalStatusDropdown=this.page.locator("//div[@class='oxd-select-text-input']").nth(1);
         this.dateOfBirth=this.page.getByRole("textbox",{name:'yyyy-dd-mm'}).nth(1);
-        this.genderButton=this.page.locator(`[type="radio"][value=${'value'}]`);
-        this.bloodGroup=this.page.locator("oxd-select-text-input").nth(2);
+        this.bloodGroup=this.page.locator("//div[@class='oxd-select-text-input']").nth(2);
         this.employeeSaveButton=this.page.locator("[type='submit']").nth(0);
-        this.employeeCustomFieldSaveBiutton=this.page.locator("[type='submit']").nth(0);
+        this.employeeCustomFieldSaveButton=this.page.locator("[type='submit']").nth(1);
         
     }
 async clickPIM():Promise<void>{
@@ -126,4 +125,53 @@ async waitForFirstNameField():Promise<void>{
     this.employeeFirstName.waitFor({state:"visible"});
 }
 
+async driverLicenseInp(licenseNumber:string):Promise<void>{
+    await this.click(this.driverLicenseNo);
+    await this.fill(this.driverLicenseNo,licenseNumber);
+}
+
+async licenseExpiryDateInp(licenseExpDate:string):Promise<void>{
+    await this.fill(this.licenseExpiryDate,licenseExpDate);
+}
+
+async selectNationality(nationName:string):Promise<void>{
+    await this.click(this.nationalityDropdown);
+    await this.page.getByRole('option', { name: `${nationName}` }).click();
+    //await this.page.getByText(`"${nationName}"`).click();
+
+}
+async selectMaritalStatus(maritalStatus:string):Promise<void>{
+    await this.click(this.maritalStatusDropdown);
+    await this.page.getByRole('option', { name: `${maritalStatus}` }).click();
+
+}
+  
+async dateOfBirthInp(dob:string):Promise<void>{
+    await this.fill(this.dateOfBirth,dob);
+}
+
+async selectGender(gender:string):Promise<void>{
+  const value=gender.toLowerCase()==="male" ? "1":"2";
+  //await this.page.locator(`[type="radio"][value="${value}"]`).check();
+  await this.page.locator(`[type="radio"][value="${value}"]`).click({force:true});
+
+}
+
+async selectBloodType(bloodType:string):Promise<void>{
+    await this.click(this.bloodGroup);
+    await this.page.getByRole('option', { name: `${bloodType}` }).click();
+    //await this.page.getByText(`"${bloodType}"`).click();
+
+}
+
+async employeeSaveBtn():Promise<void>{
+    await this.click(this.employeeSaveButton);
+}
+
+async employeeCustomFieldSaveBtn():Promise<void>{
+    await this.click(this.employeeCustomFieldSaveButton);
+}
+
+  
+ 
 }

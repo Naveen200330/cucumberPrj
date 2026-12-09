@@ -4,6 +4,7 @@ import { loginPage } from "../../pages/loginPage";
 import { configManager } from "../../config/configManager";
 import { employeePage } from "../../pages/employee/employee";
 import { TestDataGenerator } from "../../utils/testData";
+import { employeePersonalDetails } from "../../data/testDatas";
 
 
 let loginInstance:loginPage;
@@ -77,12 +78,12 @@ Then ("employee added successfully",async function () {
     const actualLastName=await employeeInstance.getDisplayedLastName();
     const actualEmployeeId=await employeeInstance.getDisplayedEmployeeId();
 
-    console.log("actual First Name is",actualFirstName);
-    console.log("actual Last Name is",actualLastName);
-    console.log("actual Employee Id is",actualEmployeeId);
-    console.log("Expected First Name is",employeeFirstName);
-    console.log("Expected Last Name is",employeeLastName);
-    console.log("Expected Employee Id is",employeeId);
+    // console.log("actual First Name is",actualFirstName);
+    // console.log("actual Last Name is",actualLastName);
+    // console.log("actual Employee Id is",actualEmployeeId);
+    // console.log("Expected First Name is",employeeFirstName);
+    // console.log("Expected Last Name is",employeeLastName);
+    // console.log("Expected Employee Id is",employeeId);
 
      expect(actualFirstName).toBe(employeeFirstName);
      expect(actualLastName).toBe(employeeLastName);
@@ -90,3 +91,17 @@ Then ("employee added successfully",async function () {
 
 
 });
+
+When ("user enter employee personal details",async function () {
+ 
+    await employeeInstance.driverLicenseInp(employeePersonalDetails.driverLicenseNumber);
+    await employeeInstance.licenseExpiryDateInp(employeePersonalDetails.licenseExipryDate);
+    await employeeInstance.selectNationality(employeePersonalDetails.nationality);
+    await employeeInstance.selectMaritalStatus(employeePersonalDetails.maritalStatus);
+    await employeeInstance.dateOfBirthInp(employeePersonalDetails.dateOfBirth);
+    await employeeInstance.selectGender(employeePersonalDetails.gender);
+    await employeeInstance.employeeSaveBtn();
+    await employeeInstance.selectBloodType(employeePersonalDetails.bloodType);
+    await employeeInstance.employeeCustomFieldSaveBtn();
+    
+})
