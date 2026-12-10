@@ -25,6 +25,9 @@ export class employeePage extends basclass{
  private readonly bloodGroup:Locator;
  private readonly employeeSaveButton:Locator;
  private readonly employeeCustomFieldSaveButton:Locator;
+ private readonly employeeIdSearchbox:Locator;
+ private readonly employeeSearchSave:Locator;
+ private readonly listedEmployeeId:Locator;
 
 
 
@@ -52,7 +55,10 @@ export class employeePage extends basclass{
         this.bloodGroup=this.page.locator("//div[@class='oxd-select-text-input']").nth(2);
         this.employeeSaveButton=this.page.locator("[type='submit']").nth(0);
         this.employeeCustomFieldSaveButton=this.page.locator("[type='submit']").nth(1);
-        
+        this.employeeIdSearchbox=this.page.locator("(//div[@class='oxd-input-group oxd-input-field-bottom-space']//input)[2]");
+        this.employeeSearchSave=this.page.getByRole('button',{name:"Search"});
+        this.listedEmployeeId=this.page.locator(".oxd-table-card [role='cell']").nth(1);
+
     }
 async clickPIM():Promise<void>{
  await this.click(this.pimPage);
