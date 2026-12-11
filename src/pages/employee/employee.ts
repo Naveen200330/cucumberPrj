@@ -1,4 +1,4 @@
-import { Page,Locator } from "@playwright/test";
+import { Page,Locator, expect } from "@playwright/test";
 import { basclass } from "../basePage";
 
 
@@ -178,6 +178,19 @@ async employeeCustomFieldSaveBtn():Promise<void>{
     await this.click(this.employeeCustomFieldSaveButton);
 }
 
+async employeeListIdTextBox(empID:string):Promise<void>{
+    await this.fill(this.employeeIdSearchbox,empID);
+}
+
+async employeeListSaveButton():Promise<void>{
+    await this.click(this.employeeSearchSave);
+}
+
+async actualEmployeeListID(epId:string):Promise<string>{
+  await expect (this.listedEmployeeId).toHaveText(epId)
+  const actualId= this.listedEmployeeId.textContent();
+  return (await actualId)?.trim() ?? "";
+}
   
  
 }

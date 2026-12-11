@@ -11,3 +11,5 @@ And user enter the login details
 And User Save the enmployee 
 Then employee added successfully
 And user enter employee personal details
+When user search the employee using employeeId 
+And user validate the expectedEmployeeId and actualEmployeeId

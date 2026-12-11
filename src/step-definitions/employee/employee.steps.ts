@@ -105,3 +105,21 @@ When ("user enter employee personal details",async function () {
     await employeeInstance.employeeCustomFieldSaveBtn();
     
 })
+
+When("user search the employee using employeeId",async function () {
+
+    await employeeInstance.clickPIM();
+    await employeeInstance.employeeListIdTextBox(employeeId);
+    await employeeInstance.employeeListSaveButton();
+    
+
+})
+
+Then ("user validate the expectedEmployeeId and actualEmployeeId",async function () {
+     
+    //await this.page.pause();
+    const actId=await employeeInstance.actualEmployeeListID(employeeId);
+    console.log(actId);
+    expect (actId).toBe(employeeId);
+    
+})
