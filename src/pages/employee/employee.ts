@@ -2,6 +2,7 @@ import { Page,Locator, expect } from "@playwright/test";
 import { basclass } from "../basePage";
 
 
+
 export class employeePage extends basclass{
 
  private readonly pimPage:Locator ;
@@ -28,7 +29,10 @@ export class employeePage extends basclass{
  private readonly employeeIdSearchbox:Locator;
  private readonly employeeSearchSave:Locator;
  private readonly listedEmployeeId:Locator;
-
+ private readonly deleteButton:Locator;
+ private readonly confirmDelete:Locator;
+ private readonly searchResultRow:Locator;
+ private readonly editbutton:Locator;
 
 
     constructor(page:Page){
@@ -58,6 +62,10 @@ export class employeePage extends basclass{
         this.employeeIdSearchbox=this.page.locator("(//div[@class='oxd-input-group oxd-input-field-bottom-space']//input)[2]");
         this.employeeSearchSave=this.page.getByRole('button',{name:"Search"});
         this.listedEmployeeId=this.page.locator(".oxd-table-card [role='cell']").nth(1);
+        this.deleteButton=this.page.locator("[class='oxd-icon bi-trash']").first();
+        this.confirmDelete=this.page.getByRole("button",{name: 'Yes, Delete'});
+        this.searchResultRow=this.page.locator(".oxd-table-card");
+        this.editbutton=this.page.locator("[class='oxd-icon bi-pencil-fill']").first();
 
     }
 async clickPIM():Promise<void>{
@@ -191,6 +199,32 @@ async actualEmployeeListID(epId:string):Promise<string>{
   const actualId= this.listedEmployeeId.textContent();
   return (await actualId)?.trim() ?? "";
 }
+
+async deleteEmployee():Promise<void>{
+    this.click(this.deleteButton);
+}
+
+async confirmDeleteEmployee():Promise<void>{
+    this.click(this.confirmDelete);
+}
+
+async validateEmployeeDeleted():Promise<boolean>{
+    const count=await this.searchResultRow.count();
+    return count > 0;
+}
+
+async editemployee():Promise<void>{
+    await this.click(this.editbutton);
+}
+
+async updateLicenseNumber(newLicense:string):Promise<void>{
+    await this.clear(this.driverLicenseNo);
+    await this.fill(this.driverLicenseNo,newLicense);
+}
   
+async validateNewLicenseNumber():Promise<string>{
+    const newLicense=await this.driverLicenseNo.inputValue();
+    return newLicense.trim();
+}
  
 }

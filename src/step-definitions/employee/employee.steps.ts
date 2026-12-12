@@ -4,7 +4,7 @@ import { loginPage } from "../../pages/loginPage";
 import { configManager } from "../../config/configManager";
 import { employeePage } from "../../pages/employee/employee";
 import { TestDataGenerator } from "../../utils/testData";
-import { employeePersonalDetails } from "../../data/testDatas";
+import { employeePersonalDetails,employeeNewPersonalDetails } from "../../data/testDatas";
 
 
 let loginInstance:loginPage;
@@ -121,5 +121,56 @@ Then ("user validate the expectedEmployeeId and actualEmployeeId",async function
     const actId=await employeeInstance.actualEmployeeListID(employeeId);
     console.log(actId);
     expect (actId).toBe(employeeId);
+    
+})
+
+When("user delete the employee",async function () {
+
+    await employeeInstance.deleteEmployee();
+    await employeeInstance.confirmDeleteEmployee();
+    await this.page.waitForTimeout(2000);
+    
+})
+
+When("user search the deleted employee again",async function () {
+
+   await employeeInstance.employeeListIdTextBox(employeeId);
+})
+
+
+Then("user validate the employee is actually deleted",async function () {
+
+    const idExist=await employeeInstance.validateEmployeeDeleted();
+    expect (idExist).toBeFalsy();
+    
+})
+
+When ("user click the edit icon",async function () {
+    await employeeInstance.editemployee();
+    await this.page.waitForTimeout(3000);
+    
+})
+
+When ("user enter the new driving license number",async function () {
+
+    await employeeInstance.waitForFirstNameField();
+    await employeeInstance.updateLicenseNumber(employeeNewPersonalDetails.nDriverLicenseNumber);
+ 
+    
+})
+
+When ("user save the personal details",async function () {
+
+    
+    await employeeInstance.employeeSaveBtn();
+    await this.page.waitForTimeout(2000);
+})
+
+Then ("user validate the updated driver license number is present",async function () {
+    
+    //await employeeInstance.waitForFirstNameField();
+    const newLicense=await employeeInstance.validateNewLicenseNumber();
+    console.log(`newlicense is ${newLicense} and expected is ${employeeNewPersonalDetails.nDriverLicenseNumber}`);
+    expect (newLicense).toBe(employeeNewPersonalDetails.nDriverLicenseNumber)
     
 })
