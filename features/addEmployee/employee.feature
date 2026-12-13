@@ -48,12 +48,14 @@ Then user validate the employee is actually deleted
 Scenario:Edit Emplyoee 
 
 Given user logged in to orangeHrm page
-When  user click the PIM 
-And user click the employee Add button
-And user enter the employee details
-And  user enable the login credentails
-And user enter the login details
-And User Save the enmployee 
+#When  user click the PIM 
+#And user click the employee Add button
+#And user enter the employee details
+#And  user enable the login credentails
+#And user enter the login details
+#And User Save the enmployee 
+#Then employee added successfully
+And user add the employee
 Then employee added successfully
 And user enter employee personal details
 
