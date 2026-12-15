@@ -18,7 +18,7 @@ export class employeeSer{
         await this.employeePage.usernameInp((await employeeData).username());
         await this.employeePage.passwordInp((await employeeData).Password);
         await this.employeePage.confirmPasswordInp((await employeeData).Password);
-        const employeeId =this.employeePage.getEmployeeId();
+        let employeeId =this.employeePage.getEmployeeId();
         await this.employeePage.clickSaveButton();
         // const toastMsg= await this.employeePage.getToastMessage();
         // expect(toastMsg).toContain("Successfully Saved");
