@@ -1,7 +1,7 @@
 module.exports={
     default:{
         require:[
-            "src/utils/scenarioContext.ts",
+            "src/world/customWorld.ts",
             "src/step-definitions/**/*.ts",
             "src/hooks/**/*.ts"
         ],
