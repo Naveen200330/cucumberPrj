@@ -32,6 +32,46 @@ async clickAdmin():Promise<void>{
     await this.click(this.adminButton);
 }
 
+async clickAddUser():Promise<void>{
+    await this.click(this.userAddButton);
+}
 
+async selectDropdown(dropdown:any,value:string):Promise<void>{
+    await this.click(dropdown);
+    await this.page.locator(".oxd-select-dropdown").filter({hasText:value}).click();
+}
+
+async selectUserRole(role:string):Promise<void>{
+    await this.selectDropdown(this.userRoleDropdown,role);
+}
+
+async selectStatus(status:string):Promise<void>{
+    await this.selectDropdown(this.statusDropdown,status);
+}
+
+async enterEmployeeName(name:string):Promise<void>{
+    console.log("Received employee name:", name);
+    console.log("Employee textbox locator:", this.employeeNameTextBox);
+    await this.fill(this.employeeNameTextBox,name);
+    const suggestion=this.page.locator(".oxd-autocomplete-dropdown").filter({hasText:name});
+    await suggestion.waitFor({state:"visible"});
+    await suggestion.click();
+
+}
+async enterAppUsername(user:string):Promise<void>{
+    await this.fill(this.usernameTextBox,user);
+}
+
+async enterAppUserPassword(password:string):Promise<void>{
+    await this.fill(this.passwordTextBox,password);
+}
+
+async enterAppUserConfirmPassword(Cpassword:string):Promise<void>{
+    await this.fill(this.confirmPasswordTextBox,Cpassword);
+}
+
+async clickUserSaveButton():Promise<void>{
+    await this.click(this.userSaveButton);
+}
 
 }

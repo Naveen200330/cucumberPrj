@@ -6,6 +6,7 @@ import { employeePage } from "../../pages/employee/employee";
 import { TestDataGenerator } from "../../utils/testData";
 import { employeePersonalDetails,employeeNewPersonalDetails } from "../../data/testDatas";
 import { employeeSer } from "../../services/employeeService";
+import { scenarioContext } from "../../utils/scenarioContext";
 
 
 let loginInstance:loginPage;
@@ -47,8 +48,8 @@ When ("user enter the employee details",async function () {
 
     const dataEmp= await employeeData;
 
-    employeeFirstName=`${dataEmp.firstName()},${'w'}`;
-    employeeLastName=`${dataEmp.lastName()},${'w'}`;
+    employeeFirstName=`${dataEmp.firstName},${'w'}`;
+    employeeLastName=`${dataEmp.lastName},${'w'}`;
 
 
     await employeeInstance.enterEmployeeFirstName(employeeFirstName);
@@ -63,7 +64,7 @@ When  ("user enable the login credentails",async function () {
 });
 When ("user enter the login details",async function () {
 
-    await employeeInstance.usernameInp((await employeeData).username());
+    await employeeInstance.usernameInp((await employeeData).username);
     await employeeInstance.passwordInp((await employeeData).Password);
     await employeeInstance.confirmPasswordInp((await employeeData).Password);
     
@@ -180,7 +181,11 @@ Then ("user validate the updated driver license number is present",async functio
 })
 
 When ("user add the employee",async function () {
-   employeeId=await employeeService.createEmployee(employeeData);
-   console.log("employee id from service",employeeId);
+   this.scenarioContext.employeeData=await TestDataGenerator.generateEmployeeDetails();
+   console.log(this.scenarioContext.employeeData.firstName);
+   this.scenarioContext.employeeID=await employeeService.createEmployee(this.scenarioContext.employeeData);
+   console.log("employee id from service",this.scenarioContext.employeeID);
+   //await this.page.pause();
+  // await this.page.waitForTimeout(5000);
     
 })

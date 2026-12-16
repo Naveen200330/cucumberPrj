@@ -201,11 +201,11 @@ async actualEmployeeListID(epId:string):Promise<string>{
 }
 
 async deleteEmployee():Promise<void>{
-    this.click(this.deleteButton);
+    await this.click(this.deleteButton);
 }
 
 async confirmDeleteEmployee():Promise<void>{
-    this.click(this.confirmDelete);
+    await this.click(this.confirmDelete);
 }
 
 async validateEmployeeDeleted():Promise<boolean>{

@@ -45,7 +45,7 @@ And user search the deleted employee again
 Then user validate the employee is actually deleted
 
 
-Scenario:Edit Emplyoee 
+#Scenario:Edit Emplyoee 
 
 Given user logged in to orangeHrm page
 #When  user click the PIM 

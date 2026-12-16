@@ -11,11 +11,11 @@ export class employeeSer{
     async createEmployee(employeeData:any):Promise<string>{
         await this.employeePage.clickPIM();
         await this.employeePage.clickAddEmployer();
-        await this.employeePage.enterEmployeeFirstName((await employeeData).firstName());
-        await this.employeePage.enterEmployeeLastName((await employeeData).lastName());
+        await this.employeePage.enterEmployeeFirstName((await employeeData).firstName);
+        await this.employeePage.enterEmployeeLastName((await employeeData).lastName);
         await this.employeePage.imageUploadInput("/image/batman_shadow.jpg");
         await this.employeePage.enableLogin();
-        await this.employeePage.usernameInp((await employeeData).username());
+        await this.employeePage.usernameInp((await employeeData).username);
         await this.employeePage.passwordInp((await employeeData).Password);
         await this.employeePage.confirmPasswordInp((await employeeData).Password);
         let employeeId =this.employeePage.getEmployeeId();

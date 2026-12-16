@@ -6,9 +6,9 @@ export class TestDataGenerator{
             const {faker}=await import ("@faker-js/faker");
         
         return{
-        firstName: faker.person.firstName,
-        lastName: faker.person.lastName,
-        username: faker.internet.username,
+        firstName: faker.person.firstName(),
+        lastName: faker.person.lastName(),
+        username: faker.internet.username(),
         Password: "Admin@123"
         }
 
