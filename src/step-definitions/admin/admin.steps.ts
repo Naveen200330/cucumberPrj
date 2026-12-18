@@ -34,7 +34,7 @@ When ("user fill the application user details",async function (this:customWorld)
     await adminInstance.selectUserRole("Admin");
     await adminInstance.selectStatus("Enabled");
     await adminInstance.enterEmployeeName(this.scenarioContext.employeeData.firstName);
-    await adminInstance.enterAppUsername(this.scenarioContext.employeeData.username);
+    await adminInstance.enterAppUsername(this.scenarioContext.employeeData.username+"w");
     await adminInstance.enterAppUserPassword(this.scenarioContext.employeeData.Password);
     await adminInstance.enterAppUserConfirmPassword(this.scenarioContext.employeeData.Password);
 
@@ -50,6 +50,15 @@ When ("user click the save button",async function () {
 
 Then ("application user is created succesfully",async function () {
  await expect (this.page).toHaveURL(/saveSystemUser/);
+ 
+    
+})
+
+When ("Check the created user available in users list",async function (this:customWorld) {
+ 
+    const employee=`${this.scenarioContext.employeeData.firstName}${this.scenarioContext.employeeData.lastName}`;
+    const resut=await adminInstance.checkEmployeeName(employee);
+    expect(resut).toBeTruthy();
  
     
 })

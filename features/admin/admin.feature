@@ -12,3 +12,4 @@ And user fill the application user details
 And user click the save button
 
 Then application user is created succesfully
+And Check the created user available in users list

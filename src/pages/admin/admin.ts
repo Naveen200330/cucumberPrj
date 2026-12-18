@@ -13,6 +13,10 @@ export class adminPage extends basclass{
     private readonly passwordTextBox:Locator;
     private readonly confirmPasswordTextBox:Locator;
     private readonly userSaveButton:Locator;
+    private readonly employeeNameList:Locator;
+    private readonly statusChooser:Locator;
+    private readonly employeeNameChooser:Locator;
+    private readonly searchButton:Locator;
    
    
     constructor(page:Page){
@@ -26,6 +30,11 @@ export class adminPage extends basclass{
         this.passwordTextBox=this.page.locator("(//div[@class='oxd-input-group__label-wrapper']/ancestor::div//input)[4]");
         this.confirmPasswordTextBox=this.page.locator("(//div[@class='oxd-input-group__label-wrapper']/ancestor::div//input)[5]");
         this.userSaveButton=this.page.getByRole('button',{name:"Save"});
+        this.employeeNameList=this.page.locator("//div[@class='oxd-table-body']//div[@role='row']/div[@role='cell'][4]");
+        this.statusChooser=this.page.getByText("-- Select --").last();
+        this.employeeNameChooser=this.page.getByRole('textbox',{name:"Type for hints..."});
+        this.searchButton=this.page.getByRole("button",{name:'Search'});
+
     }
 
 async clickAdmin():Promise<void>{
@@ -72,6 +81,31 @@ async enterAppUserConfirmPassword(Cpassword:string):Promise<void>{
 
 async clickUserSaveButton():Promise<void>{
     await this.click(this.userSaveButton);
+}
+
+async checkEmployeeName(employeeName:string):Promise<boolean>{
+
+    await this.employeeNameList.first().waitFor({state:"visible"});
+    
+    const count=await this.employeeNameList.count();
+    console.log(count);
+
+    for (let i=0;i<count;i++){
+
+        const text=await this.employeeNameList.nth(i).textContent();
+        const cleanText=text?.replace(/\s+/g,'')
+        
+
+        //console.log(cleanText,employeeName);
+    
+
+        if (cleanText===employeeName){
+
+         return true;
+        }
+ }   
+     return false;
+
 }
 
 }
