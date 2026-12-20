@@ -14,9 +14,10 @@ export class adminPage extends basclass{
     private readonly confirmPasswordTextBox:Locator;
     private readonly userSaveButton:Locator;
     private readonly employeeNameList:Locator;
-    private readonly statusChooser:Locator;
-    private readonly employeeNameChooser:Locator;
+    //private readonly statusChooser:Locator;
+    //private readonly employeeNameChooser:Locator;
     private readonly searchButton:Locator;
+    private readonly statusList:Locator;
    
    
     constructor(page:Page){
@@ -31,9 +32,10 @@ export class adminPage extends basclass{
         this.confirmPasswordTextBox=this.page.locator("(//div[@class='oxd-input-group__label-wrapper']/ancestor::div//input)[5]");
         this.userSaveButton=this.page.getByRole('button',{name:"Save"});
         this.employeeNameList=this.page.locator("//div[@class='oxd-table-body']//div[@role='row']/div[@role='cell'][4]");
-        this.statusChooser=this.page.getByText("-- Select --").last();
-        this.employeeNameChooser=this.page.getByRole('textbox',{name:"Type for hints..."});
-        this.searchButton=this.page.getByRole("button",{name:'Search'});
+        //this.statusChooser=this.page.getByText("-- Select --").last();
+        //this.employeeNameChooser=this.page.getByRole('textbox',{name:"Type for hints..."});
+        this.searchButton=this.page.getByRole('button',{name:"Search"});
+        this.statusList=this.page.locator("//div[@class='oxd-table-body']//div[@role='row']/div[@role='cell'][5]");
 
     }
 
@@ -107,5 +109,39 @@ async checkEmployeeName(employeeName:string):Promise<boolean>{
      return false;
 
 }
+
+async userSearchButton():Promise<void>{
+    await this.click(this.searchButton);
+
+}
+
+async validateUserDetails(employeeName:string):Promise<void>{
+    const name=await this.employeeNameList.textContent();
+    const clearName=name?.replace(/\s+/g,'')??'';
+    expect (clearName).toBe(employeeName);
+    console.log(`clearName: ${clearName} employeeName: ${employeeName}`);
+   
+}
+async areAllEmployeeInStatus(status:string):Promise<boolean>{
+
+    await this.statusList.first().waitFor({state:"visible"});
+
+    const count=await this.statusList.count();
+
+    for (let i=0;i<count;i++){
+      const StatusValue = await this.statusList.nth(i).textContent();
+      const StatusName=StatusValue?.replace(/\s+/g,'');
+
+      if (StatusName!==status){
+        
+        return false
+      }
+
+    }
+
+    return true;
+
+}
+
 
 }

@@ -62,3 +62,29 @@ When ("Check the created user available in users list",async function (this:cust
  
     
 })
+
+When("user search the user using employeename details",async function (this:customWorld) {
+
+    await adminInstance.enterEmployeeName(this.scenarioContext.employeeData.firstName);
+    await adminInstance.userSearchButton();
+    
+})
+
+
+Then ("matching employee should be displayed",async function () {
+    const employee=`${this.scenarioContext.employeeData.firstName}${this.scenarioContext.employeeData.lastName}`;
+    await adminInstance.validateUserDetails(employee);
+    
+})
+
+When ("user search employee with status {string}",async function (status:string) {
+
+    await adminInstance.selectStatus(status);
+    await adminInstance.userSearchButton();
+    
+})
+
+Then ("only enabled employee should be displayed",async function () {
+    const status=await adminInstance.areAllEmployeeInStatus("Enabled");
+    expect (status).toBeTruthy();
+})
