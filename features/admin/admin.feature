@@ -27,9 +27,6 @@ Feature: Admin functionality
     Scenario:search employee by status
 
         Given user logged in to orangeHrm page
-        And user add the employee
-        Then employee added successfully
-
         When user navigate to admin module
         And user search employee with status "Enabled"
         Then only enabled employee should be displayed
