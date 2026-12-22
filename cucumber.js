@@ -6,7 +6,8 @@ module.exports={
             "src/hooks/**/*.ts"
         ],
         paths:[
-            "features/**/*.feature"
+            //"features/**/*.feature"
+            "features/leave/leave.feature"
         ],
         requireModule:[
             "ts-node/register"

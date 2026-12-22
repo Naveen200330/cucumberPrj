@@ -20,6 +20,9 @@ private readonly searchButton:Locator;
 private readonly employeeLeaveList:Locator;
 private readonly employeeLeaveType:Locator;
 private readonly employeeStatus:Locator;
+private readonly leaveList:Locator;
+private readonly LeaveWithStatus:Locator;
+private readonly leaveListLeaveType:Locator;
 
 constructor(page:Page){
     super(page);
@@ -30,18 +33,22 @@ constructor(page:Page){
     this.employeeName=this.page.getByRole('textbox',{name:"Type for hints..."});
     //let dropDown=this.page.getByRole('option',{name:``});
     this.leaveType=this.page.getByText("-- Select --");
+    this.leaveListLeaveType=this.page.getByText("-- Select --").nth(1);
     this.entitlementNo=this.page.locator("[class='oxd-input oxd-input--active']").last();
     this.saveEntitlement=this.page.getByRole('button',{name:"Save"});
     this.confirmEntitlementButton=this.page.getByRole('button',{name:"Confirm"});
     this.assignLeave=this.page.getByRole('link',{name:"Assign Leave"});
     this.assignButton=this.page.getByRole('button',{name:"Assign"});
-    this.formDate=this.page.getByRole('textbox',{name:"yyyy-dd-mm"});
+    this.formDate=this.page.getByRole('textbox',{name:"yyyy-dd-mm"}).nth(0);
     this.comments=this.page.locator('.oxd-textarea');
     this.searchButton=this.page.getByRole('button',{name:"Search"});
     this.confirmAssign=this.page.getByRole('button',{name:"Ok"});
     this.employeeLeaveList=this.page.locator("//div[@class='oxd-table-card']/div/div[3]");
     this.employeeLeaveType=this.page.locator("//div[@class='oxd-table-card']/div/div[4]");
     this.employeeStatus=this.page.locator("//div[@class='oxd-table-card']/div/div[7]");
+    this.leaveList=this.page.getByRole('link',{name:"Leave List"});
+    this.LeaveWithStatus=this.page.locator(".oxd-select-text-input").nth(0);
+
 }
 
 async clickLeaveButton():Promise<void>{
@@ -70,6 +77,14 @@ async selectdropdown(dropdown:any,value:string):Promise<void>{
 
 async selectLeaveType(leaveMode:string):Promise<void>{
     await this.selectdropdown(this.leaveType,leaveMode);
+}
+
+async selectLeaveListLeaveType(leaveMode:string):Promise<void>{
+    await this.selectdropdown(this.leaveListLeaveType,leaveMode);
+}
+
+async selectLeaveWithStatus(leaveStatus:string):Promise<void>{
+    await this.selectdropdown(this.LeaveWithStatus,leaveStatus);
 }
 
 async EnterEntitlementsNo(number:string):Promise<void>{
@@ -110,9 +125,15 @@ async clickSearchButton():Promise<void>{
 
 
 async isEmployeeNameDisplayed():Promise<boolean>{
-     
+    
     const element=await this.employeeLeaveList.isVisible();
     return element;
+}
+
+async getEmployeeName():Promise<string>{
+    const empName=await this.employeeLeaveList.textContent();
+    const clearEmpName=empName?.replace(/\s+/g,'') ?? "";
+    return clearEmpName;
 }
 
 async getLeaveType():Promise<string>{
@@ -122,6 +143,11 @@ async getLeaveType():Promise<string>{
 async getStatus():Promise<string>{
     return (await this.employeeStatus.textContent())?.trim() ?? "";
 }
+
+async clickLeaveList():Promise<void>{
+    this.click(this.leaveList);
+}
+
 
 
 }
