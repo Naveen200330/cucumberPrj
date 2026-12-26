@@ -7,7 +7,7 @@ module.exports={
         ],
         paths:[
             //"features/**/*.feature"
-            "features/time/time.feature"
+            "features/admin/jobtitle.feature"
         ],
         requireModule:[
             "ts-node/register"
