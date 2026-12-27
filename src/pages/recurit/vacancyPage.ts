@@ -13,6 +13,7 @@ export class vacancyPage extends basclass{
     private readonly hiringManager:Locator;
     private readonly Position:Locator;
     private readonly saveButton:Locator;
+    private readonly toastMessage:Locator;
 
     constructor(page:Page){
         super(page)
@@ -25,6 +26,8 @@ export class vacancyPage extends basclass{
         this.hiringManager=page.getByPlaceholder("Type for hints...");
         this.Position=page.locator(".oxd-input--active").nth(2);
         this.saveButton=page.getByRole('button',{name:"Save"});
+        this.toastMessage=page.getByText("Successfully Saved");
+
         }
 
     async clickRecuritmentModule():Promise<void>{
@@ -69,6 +72,10 @@ export class vacancyPage extends basclass{
 
     async clickSaveButton():Promise<void>{
         await this.click(this.saveButton);
+    }
+
+     async getToastMessage():Promise<string>{
+    return (await this.toastMessage.textContent()) ?? "";
     }
 
     async getVacancyName(vacancyName:string):Promise<string>{
