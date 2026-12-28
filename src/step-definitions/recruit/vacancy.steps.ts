@@ -53,6 +53,8 @@ When ("user create a new vacancy",async function(this:customWorld){
     const hiringManager=this.scenarioContext.employeeData.firstName;
     const jobPosition="50";
 
+    console.log(hiringManager);
+
      await vacancySer.createVacancy(vacancyName,jobTitle,description,hiringManager,jobPosition);
 
     this.scenarioContext.vacancyName=vacancyName;

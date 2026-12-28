@@ -7,7 +7,7 @@ module.exports={
         ],
         paths:[
             //"features/**/*.feature"
-            "features/recruit/vacancy.feature"
+            "features/recruit/candidate.feature"
         ],
         requireModule:[
             "ts-node/register"
