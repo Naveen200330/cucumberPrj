@@ -3,6 +3,7 @@ import { expect } from "@playwright/test";
 import { customWorld } from "../../world/customWorld";
 import { candidatePage } from "../../pages/recurit/candidate";
 import { candidateService } from "../../services/candidateService";
+import { appConstants } from "../../constants/appConstants";
 
 let candidateInstance:candidatePage;
 let candidateSer:candidateService;
@@ -36,7 +37,7 @@ When("user create a new candidate",async function (this:customWorld){
 Then("created candidate should be created successfully",async function (){
 
     const toast=await candidateInstance.getToastMessage();
-    expect (toast).toContain("Successfully Saved");
+    expect (toast).toContain(appConstants.success_Toast);
 
 })
 
