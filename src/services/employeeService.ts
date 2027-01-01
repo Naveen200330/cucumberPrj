@@ -1,4 +1,5 @@
 import { employeePage } from "../pages/employee/employee";
+import { employeeData } from "../interfaces/employeeData";
 
 
 export class employeeSer{
@@ -8,7 +9,7 @@ export class employeeSer{
 
     }
 
-    async createEmployee(employeeData:any):Promise<string>{
+    async createEmployee(employeeData:employeeData):Promise<string>{
         await this.employeePage.clickPIM();
         await this.employeePage.clickAddEmployer();
         await this.employeePage.enterEmployeeFirstName((await employeeData).firstName);

@@ -1,6 +1,8 @@
+import { employeeData } from "../interfaces/employeeData";
+
 export class TestDataGenerator{
 
-    static async generateEmployeeDetails(){
+    static async generateEmployeeDetails():Promise<employeeData>{
 
     
             const {faker}=await import ("@faker-js/faker");
